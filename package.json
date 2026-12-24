@@ -1,0 +1,31 @@
+{
+  "name": "texowl-mcp",
+  "version": "0.1.0",
+  "description": "MCP server for TexOwl, the offline LaTeX editor: read, edit, compile and preview your LaTeX projects from Claude.",
+  "type": "module",
+  "license": "MIT",
+  "author": "tAhrIm00",
+  "bin": {
+    "texowl-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "pack": "npm run build && node scripts/pack.mjs",
+    "test": "npm run build && node --test test/*.test.js"
+  },
+  "dependencies": {
+    "@hyzyla/pdfium": "^3.0.1",
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
+    "esbuild": "^0.28.2"
+  }
+}

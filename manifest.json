@@ -1,0 +1,32 @@
+{
+  "manifest_version": "0.3",
+  "name": "texowl-mcp",
+  "display_name": "TexOwl",
+  "version": "0.1.0",
+  "description": "Read, edit, compile and preview your TexOwl LaTeX projects.",
+  "long_description": "Connects Claude to the TexOwl desktop app on this computer. Claude can open your projects, edit the LaTeX, compile, look at the PDF pages, and use TexOwl's version history. TexOwl must be open. This is an unofficial extension and is not made by the TexOwl authors.",
+  "author": { "name": "tAhrIm00", "url": "https://github.com/tAhrIm00" },
+  "license": "MIT",
+  "server": {
+    "type": "node",
+    "entry_point": "dist/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/dist/index.js"],
+      "env": { "TEXOWL_PORT": "${user_config.port}" }
+    }
+  },
+  "user_config": {
+    "port": {
+      "type": "number",
+      "title": "TexOwl port",
+      "description": "Leave this as it is unless TexOwl runs on another port.",
+      "default": 18741,
+      "min": 1,
+      "max": 65535,
+      "required": false
+    }
+  },
+  "tools_generated": true,
+  "compatibility": { "platforms": ["win32", "darwin", "linux"], "runtimes": { "node": ">=22" } }
+}
